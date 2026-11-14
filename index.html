@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrique Social | Oficinas de costura e artesanato no Rio</title>
+<meta name="description" content="Instituto Fabrique Social: oficinas de costura, artesanato e reuso criativo que geram renda e autonomia no Rio de Janeiro. Participe, apoie ou faça parceria.">
+<meta name="theme-color" content="#B8441B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabrique Social | Transforme habilidades em oportunidades">
+<meta property="og:description" content="Oficinas de costura, artesanato e reuso criativo desde 2022. Inscrições abertas para dezembro.">
+<meta property="og:image" content="logo-fabrique-social.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="logo-fabrique-social.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+
+<!-- SEO: dados estruturados (NGO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Instituto Fabrique Social",
+  "alternateName": "Fabrique Social",
+  "description": "Oficinas de costura, artesanato e reuso criativo que geram renda e autonomia no Rio de Janeiro, desde 2022.",
+  "telephone": "+55 21 98058-3797",
+  "email": "fmaproducoesculturais@gmail.com",
+  "logo": "logo-fabrique-social.png",
+  "foundingDate": "2022",
+  "sameAs": ["https://instagram.com/fabriquesocial"],
+  "areaServed": "Rio de Janeiro, RJ",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Mary Pessoa, 91",
+    "addressLocality": "Rio de Janeiro",
+    "addressRegion": "RJ",
+    "addressCountry": "BR"
+  }
+}
+</script>
+
+<style>
+/* ============================================================
+   DESIGN: oficina de costura levada a sério.
+   Momento memorável: a fita métrica que corre sob o hero.
+   Apoios: pesponto (tracejado), bordas de tesoura pinking (zigue-zague),
+   fotos como retalhos com costura, etiqueta giratória.
+   ============================================================ */
+:root {
+  --brand: #B8441B;
+  --brand-hover: #9C3612;
+  --brand-glow: rgba(184, 68, 27, .30);
+  --green: #1B5E3A;
+  --green-deep: #123F27;
+  --accent: #F2B33D;
+  --ink: #2A1A12;
+  --ink-soft: #5A463B;
+  --paper: #FFF6EA;
+  --pastel: #F6DFC9;
+  --white: #fff;
+  --hair: rgba(42, 26, 18, .14);
+  --radius: 20px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --header-h: 76px;
+  --zz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 0h28L14 14z'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--brand) var(--paper); }
+body { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--white); overflow-x: clip; }
+::selection { background: var(--accent); color: var(--ink); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; letter-spacing: -.03em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+section[id] { scroll-margin-top: calc(var(--header-h) - 6px); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible { outline-color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 300; }
+.skip:focus { top: 12px; }
+
+.container { width: min(1240px, 100% - 32px); margin-inline: auto; }
+.section { position: relative; padding-block: 80px; }
+@media (min-width: 900px) { .section { padding-block: 136px; } }
+.section.paper { background: var(--paper); }
+.section.green { background: var(--green); color: #fff; --bg: var(--green); }
+/* borda de tesoura pinking no fim da seção */
+.zz::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 14px; background: var(--bg); -webkit-mask: var(--zz) repeat-x 0 0 / 28px 14px; mask: var(--zz) repeat-x 0 0 / 28px 14px; z-index: 2; pointer-events: none; }
+.paper.zz { --bg: var(--paper); }
+
+h2 { font-size: clamp(2.1rem, 4.8vw, 3.7rem); font-weight: 800; color: var(--green); max-width: 20ch; }
+.on-dark h2 { color: #fff; }
+h2 em, h1 em { font-style: normal; color: var(--brand); }
+.on-dark h2 em { color: var(--accent); }
+.lead { font-size: 1.18rem; color: var(--ink-soft); max-width: 60ch; margin-top: 20px; }
+.on-dark .lead { color: rgba(255,255,255,.92); }
+.section-head { margin-bottom: 56px; }
+
+/* ---------- Botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 15px 30px; border-radius: 999px; border: 2px solid transparent; font: 600 1.0625rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .2s, color .2s; }
+.btn svg { width: 20px; height: 20px; flex: none; transition: transform .3s var(--ease); }
+.btn:hover svg.arrow { transform: translateX(5px); }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 10px 24px var(--brand-glow); }
+.btn-primary:hover { background: var(--brand-hover); transform: translateY(-3px); box-shadow: 0 16px 30px var(--brand-glow); }
+.btn-outline { background: transparent; color: var(--green); border-color: var(--green); }
+.btn-outline:hover { background: var(--green); color: #fff; transform: translateY(-3px); }
+.btn-lg { min-height: 60px; padding: 19px 38px; font-size: 1.15rem; }
+.btn-block { width: 100%; }
+.btn.ok { background: var(--green); box-shadow: 0 10px 24px rgba(27, 94, 58, .3); }
+.btn-sm { min-height: 44px; padding: 10px 22px; font-size: 1rem; }
+.link-text { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--accent); transition: color .2s, text-decoration-color .2s; }
+.link-text:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.on-dark .link-text:hover { color: var(--accent); }
+
+/* ---------- Header ---------- */
+header.site { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h); background: rgba(255,246,234,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: box-shadow .3s var(--ease); }
+header.site.scrolled { box-shadow: 0 10px 28px rgba(42,26,18,.08); }
+header.site .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 100%; }
+.brand img { width: 56px; height: 56px; border-radius: 50%; transition: transform .5s var(--ease); }
+.brand:hover img { transform: rotate(-10deg) scale(1.06); }
+nav.main ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+nav.main a:not(.btn) { position: relative; text-decoration: none; font-weight: 500; padding: 8px 2px; }
+nav.main a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+nav.main a:not(.btn):hover::after, nav.main a[aria-current="true"]::after { transform: scaleX(1); }
+nav.main a[aria-current="true"] { color: var(--brand); }
+.menu-btn { display: none; background: none; border: 2px solid var(--green); color: var(--green); border-radius: 999px; padding: 10px 18px; font: 600 1rem var(--font-body); min-height: 44px; cursor: pointer; }
+.progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; overflow: hidden; pointer-events: none; }
+.progress::after { content: ""; position: absolute; inset: 0; width: 100vw; background: repeating-linear-gradient(90deg, var(--brand) 0 10px, transparent 10px 16px); }
+@media (max-width: 959px) {
+  .menu-btn { display: inline-flex; }
+  nav.main { position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--hair); display: none; padding: 8px 16px 22px; }
+  nav.main.open { display: block; }
+  nav.main ul { flex-direction: column; align-items: stretch; gap: 0; }
+  nav.main a:not(.btn) { display: block; padding: 16px 4px; font-size: 1.15rem; border-bottom: 1px solid var(--hair); }
+  nav.main a:not(.btn)::after { display: none; }
+  nav.main li:last-child { padding-top: 18px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--paper); padding-top: calc(var(--header-h) + 40px); padding-bottom: 96px; overflow: hidden; }
+@media (min-width: 960px) { .hero { padding-top: calc(var(--header-h) + 64px); padding-bottom: 132px; } }
+.hero .container { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 960px) { .hero .container { grid-template-columns: 1.05fr .95fr; gap: 40px; } }
+h1 { font-size: clamp(2.7rem, 9vw, 6.4rem); font-weight: 800; color: var(--green); letter-spacing: -.045em; line-height: .96; max-width: 11ch; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.w-stitch { position: relative; display: inline-block; }
+.stitch { position: absolute; left: 0; bottom: -.02em; width: 100%; height: .22em; overflow: visible; pointer-events: none; }
+.stitch path { fill: none; stroke: var(--brand); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 10 9; vector-effect: non-scaling-stroke; }
+.hero .sub { font-size: clamp(1.12rem, 2.4vw, 1.35rem); color: var(--ink-soft); margin-top: 32px; max-width: 42ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.hero .insta { margin-top: 26px; font-size: .95rem; color: var(--ink-soft); }
+
+/* colagem de retalhos */
+.collage { position: relative; width: 100%; max-width: 560px; margin-inline: auto; padding: 0 0 60px; }
+.patch { position: relative; border-radius: var(--radius); background: var(--pastel); box-shadow: 0 2px 4px rgba(42,26,18,.08), 0 24px 44px rgba(42,26,18,.18); }
+.patch img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.patch::after { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(255,255,255,.9); border-radius: calc(var(--radius) - 8px); pointer-events: none; }
+.patch.main { aspect-ratio: 4 / 5; transform: rotate(1.6deg); }
+.patch.float { position: absolute; left: -6%; bottom: 0; width: 46%; aspect-ratio: 1; transform: rotate(-5deg) translateY(calc(var(--sy, 0) * -.05px)); border: 5px solid #fff; }
+.patch.float::after { display: none; }
+.sticker { position: absolute; right: -2%; top: -22px; width: 138px; height: 138px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--ink); box-shadow: 0 14px 28px rgba(42,26,18,.22); transform: rotate(8deg); z-index: 3; }
+.sticker svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 24s linear infinite; }
+.sticker text { font: 700 10.5px var(--font-body); fill: var(--ink); text-transform: uppercase; }
+.sticker b { font-family: var(--font-display); font-weight: 800; font-size: 2rem; letter-spacing: -.04em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.js .hero .w > span, .js .hero .w > em > span { display: inline-block; transform: translateY(108%); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 120ms); }
+.js .hero .sub, .js .hero .hero-actions, .js .hero .insta { opacity: 0; transform: translateY(16px); animation: up .7s var(--ease) forwards; }
+.js .hero .sub { animation-delay: .7s; } .js .hero .hero-actions { animation-delay: .85s; } .js .hero .insta { animation-delay: 1s; }
+.js .hero .stitch { clip-path: inset(0 100% 0 0); animation: draw 1.1s var(--ease) 1.1s forwards; }
+.js .hero .patch.main { clip-path: inset(0 0 100% 0); animation: unfold 1.2s var(--ease) .3s forwards; }
+.js .hero .patch.float, .js .hero .sticker { opacity: 0; animation: fade .6s ease-out 1.2s forwards; }
+@keyframes rise { to { transform: none; } }
+@keyframes up { to { opacity: 1; transform: none; } }
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes unfold { to { clip-path: inset(0 0 0 0); } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- Fita métrica (marquee) ---------- */
+.tape { position: relative; background: var(--accent); color: var(--ink); overflow: hidden; padding: 26px 0 22px; border-block: 2px solid var(--ink); }
+.tape::before, .tape::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 14px); opacity: .75; }
+.tape::before { top: 0; -webkit-mask: linear-gradient(#000 0 100%); }
+.tape::after { bottom: 0; height: 8px; }
+.tape-track { display: flex; width: max-content; animation: tape 38s linear infinite; }
+.tape:hover .tape-track { animation-play-state: paused; }
+.tape ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.tape li { display: flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -.02em; white-space: nowrap; }
+.tape li::after { content: ""; width: 14px; height: 14px; margin-inline: 28px; border-radius: 50%; border: 3px solid var(--brand); flex: none; }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+/* ---------- Sobre ---------- */
+.sobre-grid { display: grid; gap: 56px; }
+@media (min-width: 960px) { .sobre-grid { grid-template-columns: 1.1fr .9fr; gap: 88px; align-items: center; } }
+.sobre-grid h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); max-width: 17ch; }
+.pillars { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 4px; }
+.pillars li { display: grid; grid-template-columns: 18px 1fr; gap: 0 16px; padding: 20px 0; border-top: 2px dashed var(--hair); }
+.pillars li::before { content: ""; width: 14px; height: 14px; margin-top: .45em; border-radius: 50%; border: 3px solid var(--brand); }
+.pillars h3 { font-size: 1.3rem; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+.pillars p { color: var(--ink-soft); grid-column: 2; }
+.pillars h3 { grid-column: 2; }
+.sobre-photo { position: relative; max-width: 480px; margin-inline: auto; width: 100%; }
+.sobre-photo .patch { aspect-ratio: 3 / 4; transform: rotate(-1.8deg); }
+.sobre-photo .patch img { object-position: 60% 50%; }
+.sobre-photo figcaption { margin-top: 18px; font-size: .95rem; color: var(--ink-soft); text-align: center; }
+.stats { margin-top: 88px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-block: 2px solid var(--green); }
+@media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { padding: 28px 20px; border-left: 2px dashed var(--hair); }
+.stat:nth-child(odd) { border-left: 0; }
+@media (min-width: 800px) { .stat:nth-child(odd) { border-left: 2px dashed var(--hair); } .stat:first-child { border-left: 0; } }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1; letter-spacing: -.045em; color: var(--brand); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; color: var(--ink-soft); font-weight: 500; }
+
+/* ---------- Projetos (lista + visualização) ---------- */
+.proj-grid { display: grid; gap: 40px; }
+@media (min-width: 960px) { .proj-grid { grid-template-columns: 1.25fr .75fr; gap: 72px; align-items: start; } }
+.plist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--green); }
+.prow { display: grid; gap: 4px 24px; padding: 28px 8px; border-bottom: 1px solid var(--hair); align-items: baseline; cursor: default; transition: background-color .3s var(--ease), padding .3s var(--ease); }
+@media (min-width: 700px) { .prow { grid-template-columns: 1fr auto; } .prow p { grid-column: 1; } .prow .tag { grid-row: 1; grid-column: 2; } }
+.prow:hover, .prow:focus-visible, .prow.on { background: var(--paper); padding-left: 24px; }
+.prow h3 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; color: var(--green); transition: color .25s; }
+.prow:hover h3, .prow.on h3 { color: var(--brand); }
+.prow p { color: var(--ink-soft); }
+.tag { justify-self: start; font-size: .85rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; background: #DDEFE3; color: var(--green-deep); white-space: nowrap; }
+.tag.dev { background: var(--pastel); color: var(--ink-soft); }
+.prow.dev h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--ink-soft); }
+.proj-view { display: none; }
+@media (min-width: 960px) { .proj-view { display: block; position: sticky; top: calc(var(--header-h) + 24px); } }
+.proj-view .patch { aspect-ratio: 4 / 5; overflow: hidden; }
+.proj-view .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease); border-radius: inherit; }
+.proj-view .layer.on { opacity: 1; }
+.proj-view .soon { display: grid; place-items: center; padding: 32px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.15; color: var(--green); background: repeating-linear-gradient(135deg, var(--paper) 0 18px, #FBE9D3 18px 36px); }
+.soon-note { margin-top: 32px; color: var(--ink-soft); }
+
+/* ---------- Oficinas (ingressos) ---------- */
+.oficinas { display: grid; gap: 28px; }
+@media (min-width: 860px) { .oficinas { grid-template-columns: repeat(2, 1fr); } }
+.oficina { position: relative; background: #fff; color: var(--ink); border-radius: var(--radius); padding: 34px 30px 30px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 26px 50px rgba(0,0,0,.3); transition: transform .4s var(--ease); }
+.oficina:hover { transform: translateY(-8px) rotate(-.4deg); }
+.oficina h3 { font-size: clamp(1.9rem, 3.4vw, 2.4rem); font-weight: 800; color: var(--green); }
+.dias { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.dias li { min-width: 64px; padding: 9px 10px 7px; border-radius: 14px; background: var(--paper); text-align: center; line-height: 1; transition: background-color .25s, transform .35s var(--ease); }
+.dias li:hover { background: var(--accent); transform: translateY(-3px) rotate(-3deg); }
+.dias b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--green); letter-spacing: -.03em; }
+.dias small { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.oficina .meta { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.oficina .meta li { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.oficina .meta svg { width: 20px; height: 20px; margin-top: 3px; color: var(--green); flex: none; }
+/* picote do ingresso */
+.oficina .valor { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; padding-top: 24px; border-top: 3px dotted var(--hair); }
+.oficina .valor::before, .oficina .valor::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); }
+.oficina .valor::before { left: -42px; } .oficina .valor::after { right: -42px; }
+.oficina .valor .rot { width: 100%; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.oficina .valor .v { font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; color: var(--brand); letter-spacing: -.035em; line-height: 1; }
+.oficina .valor .inc { color: var(--ink-soft); }
+.oficina .prof { color: var(--ink-soft); font-size: .95rem; }
+.oficina .btn { margin-top: auto; }
+.steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 14px; counter-reset: s; }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { counter-increment: s; display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.steps li::before { content: counter(s); flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; }
+.aviso { margin-top: 32px; max-width: 70ch; color: rgba(255,255,255,.9); }
+.turmas { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 34px 30px; display: grid; gap: 16px; justify-items: start; }
+.turmas h3 { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+
+/* ---------- Empresas ---------- */
+.emp-grid { display: grid; gap: 56px; }
+@media (min-width: 960px) { .emp-grid { grid-template-columns: 1fr 1fr; gap: 88px; } }
+.reinvest { margin-top: 32px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.15; letter-spacing: -.025em; max-width: 24ch; padding: 20px 24px; border: 2px dashed var(--brand); border-radius: var(--radius); background: #fff; }
+.reinvest em { font-style: normal; color: var(--brand); }
+.ganhos { display: grid; gap: 12px; margin-top: 32px; color: var(--ink-soft); }
+.ganhos b { color: var(--green); }
+.emp-cta { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-top: 36px; }
+.list-title { font-size: 1.45rem; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+.list-title.second { margin-top: 44px; }
+.defs { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--green); }
+.defs li { padding: 16px 0; border-bottom: 1px solid var(--hair); display: grid; gap: 2px; }
+.defs b { font-family: var(--font-display); font-size: 1.2rem; color: var(--green); letter-spacing: -.02em; }
+.defs span { color: var(--ink-soft); }
+
+/* ---------- Apoiar ---------- */
+.pix { position: relative; background: var(--paper); border: 2px dashed var(--brand); border-radius: var(--radius); padding: 34px 28px; display: grid; gap: 24px; }
+@media (min-width: 800px) { .pix { grid-template-columns: 1fr auto; align-items: center; padding: 48px 52px; gap: 48px; } }
+.pix h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--green); }
+.pix .titular { font-weight: 600; color: var(--ink-soft); }
+.pix .chave { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4.6vw, 2.8rem); letter-spacing: -.02em; user-select: all; margin-block: 6px; }
+.pix .status { min-height: 1.5em; margin-top: 10px; font-weight: 600; color: var(--green); }
+.ways { margin: 64px 0 0; padding: 0; list-style: none; display: grid; gap: 0 64px; }
+@media (min-width: 800px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+.ways li { padding: 24px 0; border-top: 1px solid var(--hair); }
+.ways h3 { font-size: 1.4rem; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+.ways p { color: var(--ink-soft); }
+.apoio-msg { margin-top: 44px; font-size: 1.18rem; max-width: 60ch; }
+.apoio-cta { margin-top: 24px; }
+
+/* ---------- Galeria ---------- */
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+.gallery figure { margin: 0; }
+.gallery .shot { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; aspect-ratio: 1 / 1; }
+.gallery .shot img { object-position: center 40%; transition: transform .8s var(--ease); }
+.gallery .shot { overflow: hidden; }
+.gallery figure:hover .shot img { transform: scale(1.06); }
+.gallery figcaption { font-size: .95rem; color: var(--ink-soft); margin-top: 12px; }
+.gallery .main { grid-column: 1 / -1; }
+.gallery .main .shot { aspect-ratio: 16 / 10; }
+@media (min-width: 900px) {
+  .gallery.few { grid-template-columns: 2fr 1fr; gap: 24px; }
+  .gallery.few .main { grid-column: 1; grid-row: span 2; display: flex; flex-direction: column; }
+  .gallery.few .main .shot { aspect-ratio: auto; flex: 1; min-height: 440px; }
+  .gallery.few figure:not(.main) .shot { aspect-ratio: 4 / 3; }
+}
+.js .wipe:not(.in) { clip-path: inset(0 0 0 100%); }
+.wipe { transition: clip-path 1s var(--ease); }
+.wipe.in { clip-path: inset(0 0 0 0); }
+.gal-foot { margin-top: 36px; }
+dialog#lb { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; overflow: visible; }
+dialog#lb::backdrop { background: rgba(18, 63, 39, .92); }
+dialog#lb img { max-height: 80vh; width: auto; margin-inline: auto; border-radius: var(--radius); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+dialog#lb p { color: #fff; text-align: center; margin-top: 14px; }
+dialog#lb button { position: absolute; top: -52px; right: 0; background: var(--accent); color: var(--ink); border: 0; border-radius: 999px; min-height: 44px; padding: 8px 22px; font: 600 1rem var(--font-body); cursor: pointer; }
+
+/* ---------- Contato ---------- */
+.contact-cta { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-bottom: 64px; font-weight: 600; }
+.locais { display: grid; gap: 40px; }
+@media (min-width: 900px) { .locais { grid-template-columns: repeat(2, 1fr); gap: 56px; } }
+.local h3 { font-size: 1.7rem; font-weight: 800; color: var(--green); }
+.local .what { color: var(--ink-soft); font-weight: 500; margin: 4px 0 10px; }
+.local address { font-style: normal; margin-bottom: 16px; }
+.map { border: 0; width: 100%; height: 300px; border-radius: var(--radius); background: var(--paper); }
+.contact-list { list-style: none; padding: 0; margin: 56px 0 0; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+.agenda-note { margin-top: 20px; color: var(--ink-soft); }
+
+/* ---------- Rodapé ---------- */
+footer.site { position: relative; background: var(--green-deep); color: #fff; padding-block: 72px 112px; overflow: hidden; }
+footer.site .container { position: relative; z-index: 1; display: grid; gap: 28px; }
+@media (min-width: 800px) { footer.site .container { grid-template-columns: auto 1fr auto; align-items: center; gap: 48px; } footer.site { padding-bottom: 72px; } }
+footer.site img { width: 120px; height: 120px; border-radius: 50%; }
+footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+footer.site small { opacity: .85; }
+
+/* ---------- Botão fixo mobile ---------- */
+.fab { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.fab.show { opacity: 1; transform: none; pointer-events: auto; }
+.fab .btn { width: 100%; }
+@media (min-width: 960px) { .fab { display: none; } }
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticker svg.ring, .tape-track { animation: none; }
+  .js .hero .w > span, .js .hero .w > em > span, .js .hero .sub, .js .hero .hero-actions, .js .hero .insta { transform: none; opacity: 0; animation: fade .4s ease-out forwards; }
+  .js .hero .stitch, .js .hero .patch.main { clip-path: none; opacity: 0; animation: fade .5s ease-out forwards; }
+  .js .wipe:not(.in) { clip-path: none; opacity: 0; }
+  .wipe { transition: opacity .4s; }
+  .wipe.in { opacity: 1; }
+  .btn, .oficina, .dias li, .gallery .shot img, .brand img, .prow { transition: none; }
+  .oficina:hover, .btn:hover, .dias li:hover { transform: none; }
+  .patch.float { transform: rotate(-5deg); }
+  .progress { display: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site" id="header">
+  <div class="container">
+    <a class="brand" href="#topo" aria-label="Fabrique Social, início">
+      <img src="logo-fabrique-social.png" alt="Logo da Fabrique Social" width="56" height="56">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="main" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#oficinas">Oficinas</a></li>
+        <li><a href="#empresas">Para empresas</a></li>
+        <li><a href="#apoiar">Apoiar</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a class="btn btn-primary btn-sm" data-event="cta_header_participar" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5521980583797?text=Oi%21%20Vim%20pelo%20site%20da%20Fabrique%20Social%20e%20quero%20saber%20como%20participar%20das%20oficinas.">Quero participar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="conteudo">
+
+<!-- ======================= 1. HERO ======================= -->
+<section class="hero" id="topo" aria-labelledby="h1">
+  <div class="container">
+    <div>
+      <h1 id="h1">
+        <span class="w" style="--i:0"><span>Transforme</span></span>
+        <span class="w" style="--i:1"><span>habilidades</span></span>
+        <span class="w" style="--i:2"><span>em</span></span>
+        <span class="w-stitch"><span class="w" style="--i:3"><em><span>oportunidades</span></em></span>
+          <svg class="stitch" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 40 0 80 6 T 160 6 T 240 6 T 298 6"/></svg></span>
+      </h1>
+      <p class="sub">Oficinas de costura, artesanato e reuso criativo que geram renda e autonomia no Rio de Janeiro, desde 2022.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" data-event="cta_hero_participar" target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/5521980583797?text=Oi%21%20Vim%20pelo%20site%20da%20Fabrique%20Social%20e%20quero%20saber%20como%20participar%20das%20oficinas.">
+          Quero participar
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" data-event="cta_hero_apoiar" href="#apoiar">Quero apoiar</a>
+      </div>
+      <p class="insta">Ou acompanhe a gente: <a class="link-text" data-event="link_instagram_hero" href="https://instagram.com/fabriquesocial" target="_blank" rel="noopener noreferrer">@fabriquesocial</a></p>
+    </div>
+
+    <div class="collage">
+      <div class="patch main"><img src="foto-hero.jpg" alt="Alunas costurando em uma sala de aula com mesas azuis e máquinas de costura" width="1029" height="1245" fetchpriority="high"></div>
+      <div class="patch float"><img src="foto-03.jpg" alt="Três alunas costurando em máquinas em uma mesa de madeira" width="1200" height="1200" loading="lazy"></div>
+      <div class="sticker" aria-label="Mais de 400 pessoas desde 2022">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#circ" textLength="280">costura • artesanato • reuso criativo • </textPath></text></svg>
+        <b aria-hidden="true">+400</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fita métrica -->
+<div class="tape" aria-hidden="true">
+  <div class="tape-track">
+    <ul><li>Costura</li><li>Artesanato</li><li>Reuso criativo</li><li>Jeans sustentável</li><li>Geração de renda</li><li>Autonomia</li></ul>
+    <ul><li>Costura</li><li>Artesanato</li><li>Reuso criativo</li><li>Jeans sustentável</li><li>Geração de renda</li><li>Autonomia</li></ul>
+  </div>
+</div>
+
+<!-- ======================= 2. SOBRE ======================= -->
+<section class="section" id="sobre" aria-labelledby="h-sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div>
+        <h2 id="h-sobre">Desde 2022, mais de <em>400 pessoas</em> passaram pelas nossas oficinas.</h2>
+        <p class="lead">Mais do que cursos, criamos oportunidades reais. Unimos transformação social, sustentabilidade e geração de renda, usando a costura, o artesanato e o reaproveitamento de materiais como ferramentas de inclusão e autonomia.</p>
+        <ul class="pillars">
+          <li><h3>Inclusão e talento</h3><p>Desenvolvimento contínuo de habilidades práticas, valorizando a vocação manual de cada pessoa.</p></li>
+          <li><h3>Empreendedorismo</h3><p>Autonomia financeira e geração de renda a partir do que se aprende na oficina.</p></li>
+          <li><h3>Sustentabilidade</h3><p>Reaproveitamento criativo de tecidos e materiais que iriam para o descarte.</p></li>
+        </ul>
+      </div>
+      <figure class="sobre-photo">
+        <div class="patch"><img src="foto-02.jpg" alt="Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez" width="901" height="1600" loading="lazy"></div>
+        <figcaption>Oficina no Instituto Casa Santa Ignez, Gávea</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b data-to="400" data-prefix="+">+400</b><span>pessoas nas oficinas</span></div>
+      <div class="stat"><b data-to="2022" data-plain="1">2022</b><span>ano de fundação</span></div>
+      <div class="stat"><b data-to="100" data-suffix="%">100%</b><span>da receita reinvestida</span></div>
+      <div class="stat"><b data-to="5">5</b><span>projetos, 3 em andamento</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3. PROJETOS ======================= -->
+<section class="section paper zz" id="projetos" aria-labelledby="h-projetos">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-projetos">O que a gente <em>faz na prática</em></h2>
+    </div>
+    <div class="proj-grid">
+      <div>
+        <ol class="plist" id="plist">
+          <li class="prow on" tabindex="0" data-show="0"><h3>Costureirinha</h3><p>Aprendizado e iniciação à costura.</p><span class="tag">Em andamento</span></li>
+          <li class="prow" tabindex="0" data-show="1"><h3>Reuso Criativo</h3><p>Jeans sustentável: materiais descartados que viram novos produtos.</p><span class="tag">Em andamento</span></li>
+          <li class="prow" tabindex="0" data-show="2"><h3>Fabrique Criativa</h3><p>Artesanato em geral.</p><span class="tag">Em andamento</span></li>
+          <li class="prow dev" tabindex="0" data-show="3"><h3>Ecorocinha</h3><span class="tag dev">Em desenvolvimento</span></li>
+          <li class="prow dev" tabindex="0" data-show="3"><h3>Retec</h3><span class="tag dev">Em desenvolvimento</span></li>
+        </ol>
+        <p class="soon-note">Projetos prontos para sair do papel com o seu apoio. <a class="link-text" href="#apoiar">Veja como ajudar</a> ou <a class="link-text" href="#oficinas">confira as próximas oficinas</a>.</p>
+      </div>
+      <div class="proj-view" aria-hidden="true">
+        <div class="patch">
+          <img class="layer on" src="foto-hero.jpg" alt="" loading="lazy">
+          <img class="layer" src="foto-03.jpg" alt="" loading="lazy">
+          <img class="layer" src="foto-02.jpg" alt="" loading="lazy">
+          <div class="layer soon">Esperando apoio para sair do papel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. PRÓXIMAS OFICINAS ======================= -->
+<section class="section green on-dark zz" id="oficinas" aria-labelledby="h-oficinas">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-oficinas">Garanta sua vaga nas <em>próximas oficinas</em></h2>
+      <p class="lead">Inscrições abertas para dezembro. Escolha a oficina, chame no WhatsApp e a gente confirma sua vaga.</p>
+    </div>
+    <div class="oficinas" id="oficinas-lista">
+      <noscript>
+        <div class="turmas"><h3>Próximas oficinas</h3><p>Fale com a gente pelo WhatsApp (21) 98058-3797 para saber datas e valores.</p></div>
+      </noscript>
+    </div>
+    <ol class="steps">
+      <li>Chame no WhatsApp</li>
+      <li>Confirme sua vaga</li>
+      <li>Venha participar</li>
+    </ol>
+    <p class="aviso">Algumas oficinas têm ajuda de custo por falta de apoio financeiro. O valor varia conforme cada projeto.</p>
+  </div>
+</section>
+
+<!-- ======================= 5. PARA EMPRESAS ======================= -->
+<section class="section paper" id="empresas" aria-labelledby="h-emp">
+  <div class="container emp-grid">
+    <div>
+      <h2 id="h-emp">Sua empresa pode <em>fazer parte</em></h2>
+      <p class="lead">A Fabrique entra com a articulação comunitária e o desenvolvimento social. Sua empresa soma capacidade técnica e escala.</p>
+      <p class="reinvest"><em>100%</em> da receita é reinvestida nos projetos sociais.</p>
+      <div class="ganhos">
+        <p><b>Para a empresa:</b> produtos corporativos com história real e responsabilidade social na prática.</p>
+        <p><b>Para o instituto:</b> continuidade das oficinas e acesso a conhecimento técnico da indústria têxtil.</p>
+        <p><b>Para a comunidade:</b> dignidade, renda e orgulho das peças produzidas.</p>
+      </div>
+      <div class="emp-cta">
+        <a class="btn btn-primary" data-event="cta_empresas_whatsapp" target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/5521980583797?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20represento%20uma%20empresa.%20Quero%20conversar%20sobre%20parceria%20com%20a%20Fabrique%20Social.">Propor parceria</a>
+        <a class="link-text" data-event="cta_empresas_email"
+           href="mailto:fmaproducoesculturais@gmail.com?subject=Parceria%20com%20a%20Fabrique%20Social&body=Ol%C3%A1%21%20Represento%20a%20empresa%20%5BNOME%5D%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria%20com%20a%20Fabrique%20Social.">Prefiro e-mail</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="list-title">Formatos de cooperação</h3>
+      <ul class="defs">
+        <li><b>Mão de obra</b><span>Equipes para apoiar demandas de volume.</span></li>
+        <li><b>Corte e acabamento</b><span>Serviços de corte, montagem ou acabamento.</span></li>
+        <li><b>Mentoria técnica</b><span>Especialistas em modelagem e controle de qualidade.</span></li>
+        <li><b>Etapas específicas</b><span>Apoio em gargalos pontuais da confecção.</span></li>
+      </ul>
+      <h3 class="list-title second">O que produzimos</h3>
+      <ul class="defs">
+        <li><b>Ecobags e sacolas sustentáveis</b></li>
+        <li><b>Nécessaires, estojos e acessórios</b><span>Feitos com reaproveitamento de sobras nobres.</span></li>
+        <li><b>Kits corporativos e presentes</b><span>Sob medida para eventos e ações de boas-vindas.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. COMO APOIAR ======================= -->
+<section class="section" id="apoiar" aria-labelledby="h-apoiar">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-apoiar">Toda ajuda <em>transforma vidas</em></h2>
+      <p class="lead">Doe pelo PIX em segundos ou escolha outra forma de contribuir.</p>
+    </div>
+
+    <div class="pix">
+      <div>
+        <h3>Doe pelo PIX</h3>
+        <p class="titular">Titular: Instituto Fabrique Social</p>
+        <p class="chave" id="pix-chave">33.535.044/0001-75</p>
+        <p class="titular">Tipo de chave: CNPJ</p>
+      </div>
+      <div>
+        <button class="btn btn-primary btn-lg btn-block" type="button" id="pix-btn" data-event="cta_pix_copiar">Copiar chave PIX</button>
+        <p class="status" id="pix-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <ul class="ways">
+      <li><h3>Doe materiais</h3><p>Tecidos, linhas, aviamentos, máquinas de costura e materiais de artesanato.</p></li>
+      <li><h3>Doe produtos</h3><p>Itens que possam ser reaproveitados nas nossas iniciativas sustentáveis.</p></li>
+      <li><h3>Seja voluntária(o)</h3><p>Compartilhe seus conhecimentos e sua experiência com quem está aprendendo.</p></li>
+      <li><h3>Divulgue</h3><p>Compartilhe nossos projetos e ajude a ampliar a rede de apoiadores.</p></li>
+    </ul>
+
+    <p class="apoio-msg">Ecorocinha e Retec já estão escritos e esperam apoio para sair do papel. Quer ajudar a tirá-los do papel?</p>
+    <div class="apoio-cta">
+      <a class="btn btn-outline" data-event="cta_apoio_whatsapp" target="_blank" rel="noopener noreferrer"
+         href="https://wa.me/5521980583797?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20ajudar%20a%20Fabrique%20Social.%20Pode%20me%20explicar%20como%20doar%20materiais%20ou%20ser%20volunt%C3%A1ria%28o%29%3F">Falar sobre outra forma de ajudar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7. GALERIA ======================= -->
+<section class="section paper zz" id="galeria" aria-labelledby="h-gal">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-gal">Veja a <em>Fabrique</em> em ação</h2>
+    </div>
+    <div class="gallery" id="galeria-grid"></div>
+    <p class="gal-foot">Mais momentos no Instagram: <a class="link-text" data-event="link_instagram_galeria" href="https://instagram.com/fabriquesocial" target="_blank" rel="noopener noreferrer">@fabriquesocial</a></p>
+  </div>
+</section>
+
+<!-- ======================= 8. CONTATO ======================= -->
+<section class="section" id="contato" aria-labelledby="h-contato">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-contato">Vem <em>conversar</em> com a gente</h2>
+    </div>
+    <div class="contact-cta">
+      <a class="btn btn-primary btn-lg" data-event="cta_contato_whatsapp" target="_blank" rel="noopener noreferrer"
+         href="https://wa.me/5521980583797?text=Oi%21%20Vim%20pelo%20site%20da%20Fabrique%20Social%20e%20quero%20me%20inscrever.%20Pode%20me%20ajudar%3F">
+        Quero me inscrever pelo WhatsApp
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <span>(21) 98058-3797</span>
+    </div>
+
+    <div class="locais">
+      <div class="local">
+        <h3>Instituto Casa Santa Ignez</h3>
+        <p class="what">Onde acontecem as oficinas</p>
+        <address>Rua Mary Pessoa, 91, Gávea<br>Rio de Janeiro, RJ</address>
+        <iframe class="map" title="Mapa: Instituto Casa Santa Ignez, Gávea" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Mary+Pessoa+91+G%C3%A1vea+Rio+de+Janeiro&output=embed"></iframe>
+        <p style="margin-top:12px"><a class="link-text" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Rua+Mary+Pessoa+91+G%C3%A1vea+Rio+de+Janeiro">Abrir no Google Maps</a></p>
+      </div>
+      <div class="local">
+        <h3>Biblioteca da Rocinha</h3>
+        <p class="what">Onde acontecem nossos projetos</p>
+        <address>Estrada da Gávea, 454, Rocinha<br>Rio de Janeiro, RJ, CEP 22451-264</address>
+        <iframe class="map" title="Mapa: Biblioteca da Rocinha" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Estrada+da+G%C3%A1vea+454+Rocinha+Rio+de+Janeiro&output=embed"></iframe>
+        <p style="margin-top:12px"><a class="link-text" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Estrada+da+G%C3%A1vea+454+Rocinha+Rio+de+Janeiro">Abrir no Google Maps</a></p>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <li>E-mail: <a class="link-text" href="mailto:fmaproducoesculturais@gmail.com">fmaproducoesculturais@gmail.com</a></li>
+      <li>Instagram: <a class="link-text" data-event="link_instagram_contato" href="https://instagram.com/fabriquesocial" target="_blank" rel="noopener noreferrer">@fabriquesocial</a></li>
+    </ul>
+    <p class="agenda-note">Atendimento com agendamento. Os horários são divulgados no Instagram.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= 9. RODAPÉ ======================= -->
+<footer class="site on-dark">
+  <div class="container">
+    <img src="logo-fabrique-social.png" alt="Logo da Fabrique Social" width="120" height="120" loading="lazy">
+    <div>
+      <strong>Instituto Fabrique Social</strong>
+      <p>Transformando habilidades em oportunidades, desde 2022.</p>
+      <p><small>Instituto Casa Santa Ignez, Rua Mary Pessoa, 91, Gávea, Rio de Janeiro</small></p>
+    </div>
+    <ul>
+      <li><a class="link-text" href="https://wa.me/5521980583797" target="_blank" rel="noopener noreferrer">WhatsApp (21) 98058-3797</a></li>
+      <li><a class="link-text" href="https://instagram.com/fabriquesocial" target="_blank" rel="noopener noreferrer">@fabriquesocial</a></li>
+      <li><a class="link-text" href="mailto:fmaproducoesculturais@gmail.com">E-mail</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Botão fixo de WhatsApp (mobile) -->
+<div class="fab" id="fab">
+  <a class="btn btn-primary" data-event="cta_fixo_whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
+     href="https://wa.me/5521980583797?text=Oi%21%20Vim%20pelo%20site%20da%20Fabrique%20Social%20e%20quero%20saber%20como%20participar%20das%20oficinas.">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<!-- Visualizador de fotos -->
+<dialog id="lb" aria-label="Foto ampliada">
+  <button type="button" id="lb-close">Fechar</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+/* ============================================================
+   DADOS EDITÁVEIS: atualize só aqui (oficinas, fotos, contatos)
+   ============================================================ */
+const SITE = {
+  whatsapp: "5521980583797",
+  pix: { copiar: "33535044000175" }   // só números; o texto exibido está na seção "Como apoiar"
+};
+
+// Oficinas: ordem cronológica. "dias" + "mes" viram as fichas de data.
+// "fim" = último dia (AAAA-MM-DD). Passou a data, o card some sozinho.
+const OFICINAS = [
+  {
+    id: "macrame", nome: "Workshop de Macramê", professora: "Elza Santana",
+    desc: "Técnicas práticas para criar suas próprias peças de macramê e conhecer novas pessoas.",
+    dias: [1, 8, 15, 22], mes: "dez", datas: "1, 8, 15 e 22 de dezembro", horario: "16h às 19h",
+    local: "Instituto Casa Santa Ignez, Gávea",
+    valorRotulo: "Valor simbólico", valor: "R$ 100", inclui: "material incluso",
+    fim: "2026-12-22"
+  },
+  {
+    id: "meulook", nome: "Meu Look", professora: "Wilmene Hapuque",
+    desc: "Aprenda modelagem e faça 2 peças: um vestido de verão e uma saia pareô.",
+    dias: [7, 14, 21], mes: "dez", datas: "7, 14 e 21 de dezembro", horario: "10h às 13h",
+    local: "Instituto Casa Santa Ignez, Gávea",
+    valorRotulo: "Ajuda de custo", valor: "R$ 150", inclui: "material e lanche inclusos",
+    fim: "2026-12-21"
+  }
+];
+
+// Galeria: fotos na mesma pasta do index.html. A primeira é a foto grande.
+const GALERIA = [
+  { src: "foto-01.jpg", alt: "Turma de alunas e equipe da Fabrique Social posando com seus certificados", legenda: "Turma formada com certificados" },
+  { src: "foto-02.jpg", alt: "Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez", legenda: "Oficina no Instituto Casa Santa Ignez" },
+  { src: "foto-03.jpg", alt: "Três alunas costurando em máquinas em uma mesa de madeira", legenda: "Na máquina de costura" }
+];
+
+/* ============================================================
+   CÓDIGO
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink = msg => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+const track = name => { try { window.plausible && window.plausible(name); window.gtag && window.gtag("event", name); } catch (e) {} };
+const ICON = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Oficinas (somem sozinhas depois do último dia)
+(function renderOficinas() {
+  const lista = $("#oficinas-lista");
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const ativas = OFICINAS.filter(o => new Date(o.fim + "T23:59:59") >= hoje);
+  if (!ativas.length) {
+    lista.innerHTML = `<div class="turmas"><h3>Próximas turmas em breve</h3>
+      <p>Quer ser avisada(o) quando abrirem novas oficinas? Chame a gente no WhatsApp.</p>
+      <a class="btn btn-primary" data-event="cta_turmas_whatsapp" target="_blank" rel="noopener noreferrer"
+         href="${waLink("Oi! Vim pelo site e quero ser avisada(o) das próximas turmas da Fabrique Social.")}">Avise-me das próximas turmas</a></div>`;
+    return;
+  }
+  lista.innerHTML = ativas.map(o => {
+    const msg = `Oi! Vim pelo site e quero me inscrever no ${o.nome} (${o.datas}, ${o.horario}).`;
+    const dias = o.dias.map(d => `<li aria-hidden="true"><b>${d}</b><small>${esc(o.mes)}</small></li>`).join("");
+    return `<article class="oficina">
+      <h3>${esc(o.nome)}</h3>
+      <p>${esc(o.desc)}</p>
+      <ul class="dias">${dias}</ul><span class="sr">Datas: ${esc(o.datas)}</span>
+      <ul class="meta">
+        <li>${ICON.clock}<span>${esc(o.horario)}</span></li>
+        <li>${ICON.pin}<span>${esc(o.local)}</span></li>
+      </ul>
+      <div class="valor"><span class="rot">${esc(o.valorRotulo)}</span><span class="v">${esc(o.valor)}</span><span class="inc">${esc(o.inclui)}</span></div>
+      <p class="prof">Professora ${esc(o.professora)}</p>
+      <a class="btn btn-primary" data-event="cta_oficina_${esc(o.id)}" target="_blank" rel="noopener noreferrer" href="${waLink(msg)}">Garantir minha vaga</a>
+    </article>`;
+  }).join("");
+})();
+
+// Galeria: foto se "desenrola" ao entrar; clique abre o visualizador
+(function renderGaleria() {
+  const g = $("#galeria-grid"), lb = $("#lb");
+  g.classList.toggle("few", GALERIA.length <= 3);
+  g.innerHTML = GALERIA.map((x, i) =>
+    `<figure class="${i === 0 ? "main" : ""}"><button type="button" class="patch shot wipe" data-i="${i}" aria-label="Ampliar foto: ${esc(x.legenda)}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.legenda)}</figcaption></figure>`).join("");
+  const boxes = [...g.querySelectorAll(".shot")];
+  if (!("IntersectionObserver" in window)) boxes.forEach(b => b.classList.add("in"));
+  else {
+    // observa a <figure>: o clip-path da foto zera a área visível e o observador nunca dispararia nela
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.querySelector(".shot").classList.add("in"); io.unobserve(x.target); } }), { threshold: .15 });
+    boxes.forEach((b, i) => { b.style.transitionDelay = (i * 120) + "ms"; io.observe(b.closest("figure")); });
+  }
+  g.addEventListener("click", e => {
+    const b = e.target.closest(".shot"); if (!b || !lb.showModal) return;
+    const x = GALERIA[b.dataset.i];
+    $("#lb-img").src = x.src; $("#lb-img").alt = x.alt; $("#lb-cap").textContent = x.legenda;
+    lb.showModal();
+  });
+  $("#lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+})();
+
+// Projetos: passar o mouse (ou focar) troca a foto ao lado
+(function projetos() {
+  const rows = [...document.querySelectorAll("#plist .prow")], layers = [...document.querySelectorAll(".proj-view .layer")];
+  const show = r => { rows.forEach(x => x.classList.toggle("on", x === r)); layers.forEach((l, i) => l.classList.toggle("on", i === +r.dataset.show)); };
+  rows.forEach(r => { r.addEventListener("mouseenter", () => show(r)); r.addEventListener("focus", () => show(r)); });
+})();
+
+// Números que contam ao entrar na tela
+(function contadores() {
+  const els = [...document.querySelectorAll(".stat b")];
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const fmt = (el, v) => el.textContent = (el.dataset.prefix || "") + v + (el.dataset.suffix || "");
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return; io.unobserve(x.target);
+    const el = x.target, to = +el.dataset.to, from = el.dataset.plain ? to - 60 : 0, t0 = performance.now(), dur = 1400;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); fmt(el, Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  els.forEach(el => io.observe(el));
+})();
+
+// PIX: copiar chave
+(function pix() {
+  const btn = $("#pix-btn"), st = $("#pix-status");
+  let timer;
+  btn.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(SITE.pix.copiar); ok = true; }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = SITE.pix.copiar; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+      t.remove();
+    }
+    clearTimeout(timer);
+    btn.classList.toggle("ok", ok);
+    btn.innerHTML = ok ? ICON.check + " Chave copiada!" : "Copiar chave PIX";
+    st.textContent = ok ? "Agora é só colar no app do seu banco." : "Não deu para copiar. Toque e segure a chave acima para copiar.";
+    timer = setTimeout(() => { btn.classList.remove("ok"); btn.textContent = "Copiar chave PIX"; st.textContent = ""; }, 4000);
+  });
+})();
+
+// Menu mobile
+(function menu() {
+  const b = $(".menu-btn"), n = $("#menu");
+  b.addEventListener("click", () => { const o = n.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+  n.addEventListener("click", e => { if (e.target.closest("a")) { n.classList.remove("open"); b.setAttribute("aria-expanded", false); } });
+})();
+
+// Tracking de cliques
+document.addEventListener("click", e => { const el = e.target.closest("[data-event]"); if (el) track(el.dataset.event); });
+
+// Cabeçalho, linha de pesponto de progresso e leve paralaxe da foto flutuante
+(function scrollState() {
+  const h = $("#header"), p = $("#progress"), hero = $(".collage");
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    h.classList.toggle("scrolled", y > 8);
+    p.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+    if (!reduce && hero && y < 1200) hero.style.setProperty("--sy", y);
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
+
+// Menu: marca a seção atual
+(function spy() {
+  if (!("IntersectionObserver" in window)) return;
+  const links = [...document.querySelectorAll("nav.main a[href^='#']")].filter(a => !a.classList.contains("btn"));
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    links.forEach(l => l.removeAttribute("aria-current"));
+    const a = map.get(x.target.id);
+    if (a) a.setAttribute("aria-current", "true");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["topo", "sobre", ...map.keys()].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+
+// Botão fixo: aparece depois do hero e some no contato
+(function fab() {
+  const f = $("#fab"), hero = $("#topo"), contato = $("#contato");
+  let pastHero = false, atContato = false;
+  const upd = () => f.classList.toggle("show", pastHero && !atContato);
+  new IntersectionObserver(([x]) => { pastHero = !x.isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(([x]) => { atContato = x.isIntersecting; upd(); }, { threshold: .25 }).observe(contato);
+})();
+</script>
+</body>
+</html>
