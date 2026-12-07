@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Instituto Fabrique Social | Criando possibilidades, transformando vidas</title>
 <meta name="description" content="Instituto Fabrique Social: oficinas e projetos de sustentabilidade, upcycling, geração de renda e bem-estar no Rio de Janeiro. Participe, apoie ou faça parceria.">
 <meta name="theme-color" content="#B8441B">
@@ -222,10 +222,12 @@ h1 { font-size: clamp(2.3rem, 8.2vw, 5rem); font-weight: 800; color: var(--green
 .proj-grid { display: grid; gap: 40px; }
 @media (min-width: 960px) { .proj-grid { grid-template-columns: 1.25fr .75fr; gap: 72px; align-items: start; } }
 .plist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--green); }
-.prow { display: grid; gap: 4px 24px; padding: 28px 8px; border-bottom: 1px solid var(--hair); align-items: baseline; cursor: default; transition: background-color .3s var(--ease), padding .3s var(--ease); }
+.prow { display: grid; gap: 4px 24px; padding: 28px 8px; border-bottom: 1px solid var(--hair); align-items: baseline; cursor: default; transition: background-color .3s var(--ease); }
+.prow > h3, .prow > p { transition: transform .35s var(--ease), color .25s; }
+.prow:hover > h3, .prow:hover > p, .prow:focus-visible > h3, .prow:focus-visible > p, .prow.on > h3, .prow.on > p { transform: translateX(16px); }
 @media (min-width: 700px) { .prow { grid-template-columns: 1fr auto; } .prow p { grid-column: 1; } .prow .tag { grid-row: 1; grid-column: 2; } }
-.prow:hover, .prow:focus-visible, .prow.on { background: var(--paper); padding-left: 24px; }
-.prow h3 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; color: var(--green); transition: color .25s; }
+.prow:hover, .prow:focus-visible, .prow.on { background: var(--paper); }
+.prow h3 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; color: var(--green); }
 .prow:hover h3, .prow.on h3 { color: var(--brand); }
 .prow p { color: var(--ink-soft); }
 .tag { justify-self: start; font-size: .85rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; background: var(--leaf); color: var(--green-deep); white-space: nowrap; }
@@ -346,7 +348,7 @@ footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8p
 footer.site small { opacity: .85; }
 
 /* ---------- Botão fixo mobile ---------- */
-.fab { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.fab { position: fixed; z-index: 90; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .fab.show { opacity: 1; transform: none; pointer-events: auto; }
 .fab .btn { width: 100%; }
 @media (min-width: 960px) { .fab { display: none; } }
@@ -414,6 +416,28 @@ footer.site small { opacity: .85; }
   [data-par] { transform: none; }
   .btn { translate: none; }
 }
+/* ---------- Responsivo: celular, tablet e desktop ---------- */
+/* Menu do celular cabe em telas baixas (celular deitado) */
+@media (max-width: 959px) { nav.main { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; } }
+/* Desktop estreito (960–1180): menu mais compacto para caber sem quebrar */
+@media (min-width: 960px) and (max-width: 1180px) { nav.main ul { gap: 18px; } nav.main a:not(.btn) { font-size: .98rem; } nav.main .btn { padding-inline: 22px; } }
+/* Toque: links de texto soltos ganham área de 44px */
+@media (pointer: coarse) { a.link-text:not(p a) { display: inline-block; padding-block: 11px; } footer.site ul { gap: 0; } }
+/* Celular: foto flutuante do topo não passa da borda */
+@media (max-width: 599px) { .patch.float { left: -2%; width: 44%; } }
+/* Tablet (600–959): aproveita a largura em vez de empilhar tudo */
+@media (min-width: 600px) and (max-width: 959px) {
+  .pillars { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .sobre-grid { grid-template-columns: 1.35fr .65fr; gap: 40px; align-items: start; }
+  .sobre-grid .pillars { grid-template-columns: 1fr; }
+  .sobre-photo { position: sticky; top: calc(var(--header-h) + 24px); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .stat:nth-child(odd) { border-left: 2px dashed var(--hair); } .stat:first-child { border-left: 0; }
+  .hero .collage { max-width: 520px; }
+}
+@media (min-width: 720px) and (max-width: 859px) { .oficinas { grid-template-columns: repeat(2, 1fr); gap: 20px; } .oficina { padding: 24px 20px; } }
+/* Telas muito largas: respiro lateral sem esticar demais */
+@media (min-width: 1600px) { .container { width: min(1360px, 100% - 64px); } }
 </style>
 </head>
 
@@ -753,7 +777,7 @@ footer.site small { opacity: .85; }
 <!-- Visualizador de fotos -->
 <dialog id="lb" aria-label="Foto ampliada">
   <button type="button" id="lb-close">Fechar</button>
-  <img id="lb-img" src="" alt="">
+  <img id="lb-img" alt="">
   <p id="lb-cap"></p>
 </dialog>
 
@@ -950,7 +974,10 @@ document.addEventListener("click", e => { const el = e.target.closest("[data-eve
   let pastHero = false, atContato = false;
   const upd = () => f.classList.toggle("show", pastHero && !atContato);
   new IntersectionObserver(([x]) => { pastHero = !x.isIntersecting; upd(); }).observe(hero);
-  new IntersectionObserver(([x]) => { atContato = x.isIntersecting; upd(); }, { threshold: .25 }).observe(contato);
+  // some no contato e no rodapé para não cobrir os links finais
+  const vis = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); atContato = vis.size > 0; upd(); }, { threshold: .15 });
+  io.observe(contato); const ft = document.querySelector("footer.site"); if (ft) io.observe(ft);
 })();
 /* ============================================================
    MOVIMENTO: rolagem com inércia, palavras que sobem, texto que
