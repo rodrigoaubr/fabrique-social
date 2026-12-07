@@ -52,9 +52,11 @@
   --brand: #B8441B;
   --brand-hover: #9C3612;
   --brand-glow: rgba(184, 68, 27, .30);
-  --green: #2E7D32;
-  --green-deep: #1F5E25;
-  --leaf: #E3F2D3;
+  /* Aqua Splash, PANTONE 14-4812 (Cor do Ano 2027) + tons do mesmo matiz para contraste AA */
+  --aqua: #85CED1;
+  --green: #0C6468;
+  --green-deep: #08474A;
+  --leaf: #E3F4F5;
   --accent: #F2B33D;
   --ink: #2A1A12;
   --ink-soft: #5A463B;
@@ -319,7 +321,7 @@ h1 { font-size: clamp(2.3rem, 8.2vw, 5rem); font-weight: 800; color: var(--green
 .wipe.in { clip-path: inset(0 0 0 0); }
 .gal-foot { margin-top: 36px; }
 dialog#lb { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; overflow: visible; }
-dialog#lb::backdrop { background: rgba(31, 94, 37, .92); }
+dialog#lb::backdrop { background: rgba(8, 71, 74, .92); }
 dialog#lb img { max-height: 80vh; width: auto; margin-inline: auto; border-radius: var(--radius); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 dialog#lb p { color: #fff; text-align: center; margin-top: 14px; }
 dialog#lb button { position: absolute; top: -52px; right: 0; background: var(--accent); color: var(--ink); border: 0; border-radius: 999px; min-height: 44px; padding: 8px 22px; font: 600 1rem var(--font-body); cursor: pointer; }
@@ -363,6 +365,55 @@ footer.site small { opacity: .85; }
   .patch.float { transform: rotate(-5deg); }
   .progress { display: none; }
 }
+
+/* ---------- Nossa história ---------- */
+.section.aqua { background: var(--leaf); --bg: var(--leaf); }
+.hist-grid { display: grid; gap: 48px; }
+@media (min-width: 960px) { .hist-grid { grid-template-columns: .85fr 1.15fr; gap: 88px; align-items: start; } .hist-grid .section-head { position: sticky; top: calc(var(--header-h) + 32px); } }
+.hist-kicker { display: inline-block; font-weight: 700; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--green); border: 2px dashed var(--aqua); border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; border-left: 2px dashed var(--aqua); }
+.timeline li { position: relative; padding-left: 68px; padding-bottom: 40px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .dot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 3px solid var(--aqua); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: var(--green); font-size: .95rem; }
+.timeline li:last-child .dot { background: var(--green); border-color: var(--green); color: #fff; }
+.timeline h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); color: var(--green-deep); margin-bottom: 10px; }
+.timeline p { margin: 0; color: var(--ink-soft); max-width: 58ch; }
+.timeline .missao { margin-top: 16px; padding: 18px 20px; background: var(--white); border-radius: 16px; border: 2px dashed var(--aqua); color: var(--ink); font-weight: 500; }
+
+/* ---------- Movimento contínuo ---------- */
+.js .rv { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .split .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.js .split .wd > span { display: inline-block; transform: translateY(110%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+.js .split.in .wd > span { transform: none; }
+.fill .fw { transition: color .35s ease, opacity .35s ease; opacity: .22; }
+.fill .fw.on { opacity: 1; }
+.timeline .tl-fill { position: absolute; left: 20px; top: 8px; width: 4px; border-radius: 4px; background: var(--green); height: calc(100% - 16px); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.timeline .dot { transition: background-color .4s, color .4s, border-color .4s, transform .5s var(--ease); z-index: 1; }
+.js .timeline li.lit .dot { background: var(--green); border-color: var(--green); color: #fff; transform: scale(1.08); }
+[data-par] { will-change: transform; transform: translate3d(0, var(--py, 0px), 0); }
+.btn { translate: var(--mx, 0px) var(--my, 0px); }
+.btn.mag { transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .2s, color .2s, translate .6s cubic-bezier(.2, 1.6, .4, 1); }
+.btn.mag.near { transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .2s, color .2s, translate .12s linear; }
+.hs-sticky { width: min(1240px, 100% - 32px); margin-inline: auto; }
+@media (min-width: 960px) {
+  .hgal .hs-sticky { width: auto; margin: 0; position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: flex; align-items: center; }
+  .hgal .gallery { display: flex; gap: 36px; width: max-content; will-change: transform; padding-inline: max(16px, (100vw - 1240px) / 2) 10vw; }
+  .hgal .gallery figure { flex: none; width: min(40vw, 540px); }
+  .hgal .gallery .main { width: min(62vw, 860px); grid-column: auto; }
+  .hgal .gallery .shot, .hgal .gallery .main .shot { aspect-ratio: auto; height: min(64vh, 600px); }
+  .hgal .gallery figure:nth-child(even) { transform: translateY(26px); }
+  .hgal .gal-foot { margin-top: 0; }
+}
+.hs-bar { display: none; }
+@media (min-width: 960px) { .hgal .hs-bar { display: block; position: absolute; left: max(16px, (100vw - 1240px) / 2); right: max(16px, (100vw - 1240px) / 2); bottom: 28px; height: 2px; border-top: 2px dashed var(--hair); } .hgal .hs-bar i { position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv, .js .split .wd > span { opacity: 1; transform: none; transition: none; }
+  .fill .fw { opacity: 1; }
+  [data-par] { transform: none; }
+  .btn { translate: none; }
+}
 </style>
 </head>
 
@@ -378,6 +429,7 @@ footer.site small { opacity: .85; }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="main" id="menu" aria-label="Principal">
       <ul>
+        <li><a href="#historia">História</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#oficinas">Oficinas</a></li>
         <li><a href="#empresas">Para empresas</a></li>
@@ -449,7 +501,7 @@ footer.site small { opacity: .85; }
           <li><h3>Bem-estar</h3><p>Atividades de cuidado com o corpo e a saúde para quem vive e frequenta o território.</p></li>
         </ul>
       </div>
-      <figure class="sobre-photo">
+      <figure class="sobre-photo" data-par="-0.08">
         <div class="patch"><img src="foto-02.jpg" alt="Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez" width="901" height="1600" loading="lazy"></div>
         <figcaption>Oficina no Instituto Casa Santa Ignez, Gávea</figcaption>
       </figure>
@@ -461,6 +513,34 @@ footer.site small { opacity: .85; }
       <div class="stat"><b data-to="100" data-suffix="%">100%</b><span>da receita reinvestida</span></div>
       <div class="stat"><b data-to="5">5</b><span>projetos, 3 em andamento</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ======================= 2b. NOSSA HISTÓRIA ======================= -->
+<section class="section aqua zz" id="historia" aria-labelledby="h-historia">
+  <div class="container hist-grid">
+    <div class="section-head">
+      <span class="hist-kicker">Nossa história</span>
+      <h2 id="h-historia">De uma kitnet na Gávea para <em>muitas vidas</em> transformadas.</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="dot" aria-hidden="true">22</span>
+        <h3>2022 · O começo na Vila Parque da Cidade</h3>
+        <p>O Instituto Fabrique Social nasceu em 2022, dentro de uma pequena kitnet na comunidade Vila Parque da Cidade, na Gávea, Rio de Janeiro. Idealizado pela produtora cultural e gestora social Fabiana de Araújo, surgiu do desejo de transformar realidades por meio da educação, da cultura, da sustentabilidade e da geração de renda.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">+</span>
+        <h3>A parceria com a Fundação Santa Ignez</h3>
+        <p>O projeto ganhou novos caminhos quando Fabiana foi convidada pelas irmãs da Fundação Santa Ignez para ministrar oficinas na instituição. A parceria se fortaleceu e, desde então, o Fabrique Social ocupa uma sala na Fundação, onde desenvolve atividades, oficinas e projetos voltados à inclusão social, ao aprendizado e ao empreendedorismo.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">✦</span>
+        <h3>Hoje</h3>
+        <p>Seguimos acreditando que oportunidades transformam vidas.</p>
+        <p class="missao">Nossa missão é promover conhecimento, estimular talentos, fortalecer a autonomia e criar caminhos para um futuro com mais possibilidades.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -593,7 +673,9 @@ footer.site small { opacity: .85; }
     <div class="section-head">
       <h2 id="h-gal">Veja a <em>Fabrique</em> em ação</h2>
     </div>
-    <div class="gallery" id="galeria-grid"></div>
+  </div>
+  <div class="hs-wrap"><div class="hs-sticky"><div class="gallery" id="galeria-grid"></div></div></div>
+  <div class="container">
     <p class="gal-foot">Mais momentos no Instagram: <a class="link-text" data-event="link_instagram_galeria" href="https://instagram.com/fabriquesocial" target="_blank" rel="noopener noreferrer">@fabriquesocial</a></p>
   </div>
 </section>
@@ -869,6 +951,150 @@ document.addEventListener("click", e => { const el = e.target.closest("[data-eve
   const upd = () => f.classList.toggle("show", pastHero && !atContato);
   new IntersectionObserver(([x]) => { pastHero = !x.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([x]) => { atContato = x.isIntersecting; upd(); }, { threshold: .25 }).observe(contato);
+})();
+/* ============================================================
+   MOVIMENTO: rolagem com inércia, palavras que sobem, texto que
+   se preenche, linha do tempo, paralaxe, galeria horizontal e
+   botões magnéticos. Tudo desliga com "reduzir movimento".
+   ============================================================ */
+(function movimento() {
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // 1. Títulos: cada palavra sobe de dentro de uma "costura"
+  const splitWords = (el) => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          const w = document.createElement("span"); w.className = "wd";
+          const inner = document.createElement("span"); inner.textContent = t; inner.style.setProperty("--i", i++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el); el.classList.add("split");
+  };
+  const ioIn = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); ioIn.unobserve(x.target); } }), { threshold: 0, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("main h2, section h2").forEach(h => { splitWords(h); ioIn.observe(h); });
+
+  // 2. Blocos que entram em sequência
+  const groups = [".pillars > li", ".stats .stat", "#plist .prow", ".oficina", ".steps li", ".emp-grid > *", ".timeline li", ".lead", ".section-head p", ".gal-foot", ".apoio-msg"];
+  groups.forEach(sel => document.querySelectorAll(sel).forEach((el, k) => {
+    if (el.closest(".hero")) return;
+    el.classList.add("rv"); el.style.setProperty("--d", k % 6); ioIn.observe(el);
+  }));
+
+  // 3. Texto que se preenche com a rolagem (missão e texto de abertura)
+  const fills = [...document.querySelectorAll(".timeline .missao, #sobre .lead")].map(el => {
+    el.classList.add("fill"); el.classList.remove("rv");
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="fw">${esc(w)}</span>`).join(" ");
+    return { el, ws: [...el.querySelectorAll(".fw")] };
+  });
+
+  // 4. Linha do tempo que se costura conforme rola
+  const tl = $(".timeline"), tlItems = tl ? [...tl.querySelectorAll("li")] : [];
+  if (tl) { const f = document.createElement("span"); f.className = "tl-fill"; f.setAttribute("aria-hidden", "true"); tl.prepend(f); }
+
+  // 5. Paralaxe
+  const pars = [...document.querySelectorAll("[data-par]")];
+
+  // 6. Galeria horizontal (desktop)
+  const gal = $("#galeria"), wrap = gal && $(".hs-wrap", gal), track = gal && $("#galeria-grid");
+  const mqH = matchMedia("(min-width: 960px)");
+  let hOn = false;
+  const bar = document.createElement("div"); bar.className = "hs-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
+  if (wrap) $(".hs-sticky", wrap).appendChild(bar);
+  const layoutH = () => {
+    hOn = !!(wrap && mqH.matches);
+    gal && gal.classList.toggle("hgal", hOn);
+    if (!hOn) { wrap && (wrap.style.height = ""); track && (track.style.transform = ""); return; }
+    const dist = Math.max(0, track.scrollWidth - innerWidth);
+    wrap.style.height = (innerHeight - parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) + dist) + "px";
+  };
+
+  // laço único de quadros
+  const frame = () => {
+    const vh = innerHeight;
+    // rede de segurança: nada fica escondido se a rolagem pular rápido demais
+    document.querySelectorAll(".rv:not(.in), .split:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < vh * .94) { el.classList.add("in"); ioIn.unobserve(el); } });
+    fills.forEach(({ el, ws }) => {
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh * .88 - r.top) / (r.height + vh * .38), 0, 1), n = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle("on", i < n));
+    });
+    if (tl) {
+      const r = tl.getBoundingClientRect(), p = clamp((vh * .6 - r.top) / r.height, 0, 1);
+      tl.style.setProperty("--p", p.toFixed(4));
+      tlItems.forEach(li => li.classList.toggle("lit", li.getBoundingClientRect().top + 22 < vh * .6));
+    }
+    pars.forEach(el => {
+      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      el.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * +el.dataset.par).toFixed(1) + "px");
+    });
+    if (hOn) {
+      const r = wrap.getBoundingClientRect();
+      const run = wrap.offsetHeight - $(".hs-sticky", wrap).offsetHeight;
+      const p = run > 0 ? clamp((-r.top + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h"))) / run, 0, 1) : 0;
+      track.style.transform = `translate3d(${(-p * Math.max(0, track.scrollWidth - innerWidth)).toFixed(1)}px,0,0)`;
+      bar.style.setProperty("--p", p.toFixed(4));
+    }
+  };
+  let pending = 0;
+  const tick = () => { pending = 0; frame(); };
+  const ask = () => { if (!pending) pending = requestAnimationFrame(tick); };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", () => { layoutH(); ask(); });
+  addEventListener("load", () => { layoutH(); ask(); });
+  layoutH(); frame();
+
+  // 7. Botões magnéticos (só mouse)
+  if (fine) document.querySelectorAll(".btn-primary, .btn-outline").forEach(b => {
+    b.classList.add("mag");
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.classList.add("near");
+      b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + "px");
+      b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * .35).toFixed(1) + "px");
+    });
+    b.addEventListener("pointerleave", () => { b.classList.remove("near"); b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+  });
+
+  // 8. Rolagem com inércia (roda do mouse no desktop): a página desliza em vez de pular
+  if (fine) {
+    let target = scrollY, cur = scrollY, running = false;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const loop = () => {
+      cur += (target - cur) * .1;
+      if (Math.abs(target - cur) < .5) { cur = target; running = false; }
+      scrollTo(0, cur);
+      if (running) requestAnimationFrame(loop);
+    };
+    const go = y => { target = clamp(y, 0, maxY()); if (!running) { running = true; cur = scrollY; requestAnimationFrame(loop); } };
+    addEventListener("wheel", e => {
+      if (e.ctrlKey || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      const sc = e.target.closest && e.target.closest("[data-native-scroll]"); if (sc) return;
+      e.preventDefault();
+      const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      go((running ? target : scrollY) + d);
+    }, { passive: false });
+    // teclado, barra de rolagem e links continuam nativos: só ressincroniza
+    addEventListener("scroll", () => { if (!running) { target = cur = scrollY; } }, { passive: true });
+    document.documentElement.style.scrollBehavior = "auto";
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute("href"); const el = id.length > 1 && document.querySelector(id); if (!el) return;
+      e.preventDefault();
+      go(el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop || 0));
+      history.replaceState(null, "", id);
+    });
+  }
 })();
 </script>
 </body>
