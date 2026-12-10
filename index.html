@@ -18,7 +18,9 @@
 <link rel="icon" href="logo-fabrique-social.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap"></noscript>
 <script>document.documentElement.classList.add("js")</script>
 
 <!-- SEO: dados estruturados (NGO) -->
@@ -395,8 +397,8 @@ footer.site small { opacity: .85; }
 .js .split .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .js .split .wd > span { display: inline-block; transform: translateY(110%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .js .split.in .wd > span { transform: none; }
-.fill .fw { transition: color .35s ease, opacity .35s ease; opacity: .22; }
-.fill .fw.on { opacity: 1; }
+.fill .fw { transition: color .35s ease; color: #776961; }
+.fill .fw.on { color: var(--green-deep); }
 .timeline .tl-fill { position: absolute; left: 20px; top: 8px; width: 4px; border-radius: 4px; background: var(--green); height: calc(100% - 16px); transform-origin: top; transform: scaleY(var(--p, 0)); }
 .timeline .dot { transition: background-color .4s, color .4s, border-color .4s, transform .5s var(--ease); z-index: 1; }
 .js .timeline li.lit .dot { background: var(--green); border-color: var(--green); color: #fff; transform: scale(1.08); }
@@ -418,7 +420,7 @@ footer.site small { opacity: .85; }
 @media (min-width: 960px) { .hgal .hs-bar { display: block; position: absolute; left: max(16px, (100vw - 1240px) / 2); right: max(16px, (100vw - 1240px) / 2); bottom: 28px; height: 2px; border-top: 2px dashed var(--hair); } .hgal .hs-bar i { position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); } }
 @media (prefers-reduced-motion: reduce) {
   .js .rv, .js .split .wd > span { opacity: 1; transform: none; transition: none; }
-  .fill .fw { opacity: 1; }
+  .fill .fw { color: var(--green-deep); }
   [data-par] { transform: none; }
   .btn { translate: none; }
 }
@@ -454,7 +456,7 @@ footer.site small { opacity: .85; }
 <header class="site" id="header">
   <div class="container">
     <a class="brand" href="#topo" aria-label="Fabrique Social, início">
-      <img src="logo-fabrique-social.png" alt="Logo da Fabrique Social" width="56" height="56">
+      <img src="logo-144.webp" alt="Logo da Fabrique Social" width="56" height="56">
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="main" id="menu" aria-label="Principal">
@@ -499,9 +501,9 @@ footer.site small { opacity: .85; }
     </div>
 
     <div class="collage">
-      <div class="patch main"><img src="foto-hero.jpg" alt="Alunas costurando em uma sala de aula com mesas azuis e máquinas de costura" width="1029" height="1245" fetchpriority="high"></div>
-      <div class="patch float"><img src="foto-03.jpg" alt="Três alunas costurando em máquinas em uma mesa de madeira" width="1200" height="1200" loading="lazy"></div>
-      <div class="sticker" aria-label="Mais de 400 pessoas desde 2022">
+      <div class="patch main"><img src="foto-hero-700.webp" srcset="foto-hero-400.webp 400w, foto-hero-700.webp 700w, foto-hero-1029.webp 1029w" sizes="(min-width: 960px) 520px, (min-width: 600px) 520px, calc(100vw - 32px)" alt="Alunas costurando em uma sala de aula com mesas azuis e máquinas de costura" width="1029" height="1245" fetchpriority="high"></div>
+      <div class="patch float"><img src="foto-03-700.webp" srcset="foto-03-360.webp 360w, foto-03-700.webp 700w, foto-03-1200.webp 1200w" sizes="(min-width: 960px) 260px, 44vw" alt="Três alunas costurando em máquinas em uma mesa de madeira" width="1200" height="1200" loading="lazy"></div>
+      <div class="sticker" role="img" aria-label="Mais de 400 pessoas desde 2022">
         <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#circ" textLength="280">upcycling • bem-estar • renda •</textPath></text></svg>
         <b aria-hidden="true">+400</b>
       </div>
@@ -532,7 +534,7 @@ footer.site small { opacity: .85; }
         </ul>
       </div>
       <figure class="sobre-photo" data-par="-0.08">
-        <div class="patch"><img src="foto-02.jpg" alt="Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez" width="901" height="1600" loading="lazy"></div>
+        <div class="patch"><img src="foto-02-700.webp" srcset="foto-02-400.webp 400w, foto-02-700.webp 700w, foto-02-901.webp 901w" sizes="(min-width: 960px) 480px, (min-width: 600px) 260px, calc(100vw - 32px)" alt="Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez" width="901" height="1600" loading="lazy"></div>
         <figcaption>Oficina no Instituto Casa Santa Ignez, Gávea</figcaption>
       </figure>
     </div>
@@ -594,9 +596,9 @@ footer.site small { opacity: .85; }
       </div>
       <div class="proj-view" aria-hidden="true">
         <div class="patch">
-          <img class="layer on" src="foto-hero.jpg" alt="" loading="lazy">
-          <img class="layer" src="foto-03.jpg" alt="" loading="lazy">
-          <img class="layer" src="foto-02.jpg" alt="" loading="lazy">
+          <img class="layer on" src="foto-hero-700.webp" srcset="foto-hero-400.webp 400w, foto-hero-700.webp 700w, foto-hero-1029.webp 1029w" sizes="420px" alt="" loading="lazy">
+          <img class="layer" src="foto-03-700.webp" srcset="foto-03-360.webp 360w, foto-03-700.webp 700w, foto-03-1200.webp 1200w" sizes="420px" alt="" loading="lazy">
+          <img class="layer" src="foto-02-700.webp" srcset="foto-02-400.webp 400w, foto-02-700.webp 700w, foto-02-901.webp 901w" sizes="420px" alt="" loading="lazy">
           <div class="layer soon">Esperando apoio para sair do papel</div>
         </div>
       </div>
@@ -757,7 +759,7 @@ footer.site small { opacity: .85; }
 <!-- ======================= 9. RODAPÉ ======================= -->
 <footer class="site on-dark">
   <div class="container">
-    <img src="logo-fabrique-social.png" alt="Logo da Fabrique Social" width="120" height="120" loading="lazy">
+    <img src="logo-240.webp" alt="Logo da Fabrique Social" width="120" height="120" loading="lazy">
     <div>
       <strong>Instituto Fabrique Social</strong>
       <p>Criando possibilidades, transformando vidas.</p>
@@ -819,11 +821,11 @@ const OFICINAS = [
 
 // Galeria: fotos na mesma pasta do index.html. A primeira é a foto grande.
 const GALERIA = [
-  { src: "foto-01.jpg", alt: "Turma de alunas e equipe da Fabrique Social posando com seus certificados", legenda: "Turma formada com certificados" },
-  { src: "foto-02.jpg", alt: "Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez", legenda: "Oficina no Instituto Casa Santa Ignez" },
-  { src: "foto-03.jpg", alt: "Três alunas costurando em máquinas em uma mesa de madeira", legenda: "Na máquina de costura" },
-  { src: "foto-04.jpg", alt: "Duas alunas aplicam passamanaria em tecidos verdes com pistola de cola quente, diante do banner do Projeto Social Costureirinha", legenda: "Upcycling com cola quente e passamanaria" },
-  { src: "foto-05.jpg", alt: "Aluna sorrindo e mostrando uma camiseta verde reaproveitada com detalhes dourados, diante do banner do Projeto Social Costureirinha", legenda: "Camiseta reaproveitada, pronta" }
+  { src: "foto-01.jpg", w: [480,1080], alt: "Turma de alunas e equipe da Fabrique Social posando com seus certificados", legenda: "Turma formada com certificados" },
+  { src: "foto-02.jpg", w: [400,700,901], alt: "Alunas costurando em volta de uma mesa, enquanto uma participante mostra a nécessaire azul que fez", legenda: "Oficina no Instituto Casa Santa Ignez" },
+  { src: "foto-03.jpg", w: [360,700,1200], alt: "Três alunas costurando em máquinas em uma mesa de madeira", legenda: "Na máquina de costura" },
+  { src: "foto-04.jpg", w: [400,700,1100], alt: "Duas alunas aplicam passamanaria em tecidos verdes com pistola de cola quente, diante do banner do Projeto Social Costureirinha", legenda: "Upcycling com cola quente e passamanaria" },
+  { src: "foto-05.jpg", w: [400,700,1100], alt: "Aluna sorrindo e mostrando uma camiseta verde reaproveitada com detalhes dourados, diante do banner do Projeto Social Costureirinha", legenda: "Camiseta reaproveitada, pronta" }
 ];
 
 /* ============================================================
@@ -870,12 +872,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
   }).join("");
 })();
 
+// Versões leves das fotos (nome-LARGURA.webp). Foto sem "w" usa o arquivo original.
+const webp = (x, w) => x.src.replace(/\.\w+$/, `-${w}.webp`);
+const grande = x => x.w ? webp(x, x.w[x.w.length - 1]) : x.src;
+const fontes = (x, sizes) => x.w ? `src="${esc(grande(x))}" srcset="${x.w.map(w => `${esc(webp(x, w))} ${w}w`).join(", ")}" sizes="${sizes}"` : `src="${esc(x.src)}"`;
+
 // Galeria: foto se "desenrola" ao entrar; clique abre o visualizador
 (function renderGaleria() {
   const g = $("#galeria-grid"), lb = $("#lb");
   g.classList.toggle("few", GALERIA.length <= 3);
   g.innerHTML = GALERIA.map((x, i) =>
-    `<figure class="${i === 0 ? "main" : ""}"><button type="button" class="patch shot wipe" data-i="${i}" aria-label="Ampliar foto: ${esc(x.legenda)}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.legenda)}</figcaption></figure>`).join("");
+    `<figure class="${i === 0 ? "main" : ""}"><button type="button" class="patch shot wipe" data-i="${i}" aria-label="Ampliar foto: ${esc(x.legenda)}"><img ${fontes(x, i === 0 ? "(min-width: 960px) 62vw, 100vw" : "(min-width: 960px) 40vw, 50vw")} alt="${esc(x.alt)}" loading="lazy"></button><figcaption>${esc(x.legenda)}</figcaption></figure>`).join("");
   const boxes = [...g.querySelectorAll(".shot")];
   if (!("IntersectionObserver" in window)) boxes.forEach(b => b.classList.add("in"));
   else {
@@ -886,7 +893,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
   g.addEventListener("click", e => {
     const b = e.target.closest(".shot"); if (!b || !lb.showModal) return;
     const x = GALERIA[b.dataset.i];
-    $("#lb-img").src = x.src; $("#lb-img").alt = x.alt; $("#lb-cap").textContent = x.legenda;
+    $("#lb-img").src = grande(x); $("#lb-img").alt = x.alt; $("#lb-cap").textContent = x.legenda;
     lb.showModal();
   });
   $("#lb-close").addEventListener("click", () => lb.close());
@@ -957,7 +964,7 @@ document.addEventListener("click", e => { const el = e.target.closest("[data-eve
     if (!reduce && hero && y < 1200) hero.style.setProperty("--sy", y);
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  upd();
+  raf = requestAnimationFrame(upd);
 })();
 
 // Menu: marca a seção atual
@@ -1056,7 +1063,7 @@ document.addEventListener("click", e => { const el = e.target.closest("[data-eve
   const frame = () => {
     const vh = innerHeight;
     // rede de segurança: nada fica escondido se a rolagem pular rápido demais
-    document.querySelectorAll(".rv:not(.in), .split:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < vh * .94) { el.classList.add("in"); ioIn.unobserve(el); } });
+    [...document.querySelectorAll(".rv:not(.in), .split:not(.in)")].filter(el => el.getBoundingClientRect().top < vh * .94).forEach(el => { el.classList.add("in"); ioIn.unobserve(el); });
     fills.forEach(({ el, ws }) => {
       const r = el.getBoundingClientRect();
       const p = clamp((vh * .88 - r.top) / (r.height + vh * .38), 0, 1), n = Math.round(p * ws.length);
@@ -1085,7 +1092,7 @@ document.addEventListener("click", e => { const el = e.target.closest("[data-eve
   addEventListener("scroll", ask, { passive: true });
   addEventListener("resize", () => { layoutH(); ask(); });
   addEventListener("load", () => { layoutH(); ask(); });
-  layoutH(); frame();
+  requestAnimationFrame(() => { layoutH(); frame(); });
 
   // 7. Botões magnéticos (só mouse)
   if (fine) document.querySelectorAll(".btn-primary, .btn-outline").forEach(b => {
